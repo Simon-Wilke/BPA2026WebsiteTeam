@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscribe | Choose your Marlowby monthly city box plan</title>
+<meta name="description" content="Choose a Marlowby plan and review the featured city edition. No payment is taken on this site.">
+<meta name="theme-color" content="#f5efe6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marlowby">
+<meta property="og:title" content="Subscribe | Choose your Marlowby monthly city box plan">
+<meta property="og:description" content="Choose a Marlowby plan and review the featured city edition. No payment is taken on this site.">
+<meta property="og:image" content="assets/img/og-marlowby.jpg">
+<meta property="og:image:alt" content="Marlowby sticker collage of city photos and a postcard">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+
+<link rel="stylesheet" href="css/pages.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="index.html"><img src="assets/svg/logo.svg" alt="Marlowby" width="304" height="64"></a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Home</a></li>
+        <li><a class="site-nav__link" href="how-it-works.html">How It Works</a></li>
+        <li><a class="site-nav__link" href="box.html">The Box</a></li>
+        <li><a class="site-nav__link" href="cities.html">Cities</a></li>
+        <li><a class="site-nav__link" href="our-story.html">Our Story</a></li>
+        <li class="site-nav__cta"><a class="btn btn--primary btn--small" href="subscribe.html" aria-current="page">Subscribe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="peek peek--head" aria-hidden="true"><span class="bubble">it&rsquo;s $0 today. i checked.</span><img src="assets/svg/llama-head.svg" alt="" width="114" height="136"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><span aria-current="page">Subscribe</span></li></ol></nav>
+    <h1>Subscribe</h1>
+    <p class="lede">Pick a plan and see what is inside. It takes about a minute.</p>
+  </div>
+</div>
+
+<section class="section section--tight" aria-label="Checkout">
+  <div class="container">
+    <div class="notice">
+      <p><strong>No payment is taken on this site.</strong> No order is placed and we never ask for card numbers or passwords.</p>
+    </div>
+
+    <div class="checkout mt-5">
+      <div>
+        <h2 class="visually-hidden">Checkout progress</h2>
+        <ol class="stepper" id="stepper">
+          <li data-step="1"><span class="stepper__n"><span>1</span></span>Plan</li>
+          <li data-step="2"><span class="stepper__n"><span>2</span></span>Edition</li>
+          <li data-step="3"><span class="stepper__n"><span>3</span></span>Details</li>
+          <li data-step="4"><span class="stepper__n"><span>4</span></span>Confirm</li>
+        </ol>
+        <p class="visually-hidden" id="step-live" role="status" aria-live="polite"></p>
+
+        <section class="panel" id="step-1" tabindex="-1" aria-labelledby="step-1-title">
+          <h2 id="step-1-title">1. Choose your plan</h2>
+          <p>Every plan includes the same monthly edition, with shipping included.</p>
+          <fieldset class="plan-options" id="plan-options">
+            <legend class="visually-hidden">Subscription plan</legend>
+            <p class="noscript-msg">Turn on JavaScript to use the checkout.</p>
+          </fieldset>
+          <div class="btn-row"><button class="btn btn--primary" type="button" data-go="2">Continue to edition</button></div>
+        </section>
+
+        <section class="panel" id="step-2" tabindex="-1" aria-labelledby="step-2-title" hidden>
+          <h2 id="step-2-title">2. Review the featured edition</h2>
+          <p>Every subscriber receives the same featured city each month. Here is the edition you would start with.</p>
+          <div class="split split--tight">
+            <div class="feature-photo"><picture><source type="image/webp" srcset="assets/img/nyc-skyline.webp"><img src="assets/img/nyc-skyline.jpg" alt="Lower Manhattan skyline seen across the water from the harbor" width="1600" height="853" loading="lazy" decoding="async"></picture></div>
+            <div>
+              <span class="badge">Edition 01 &#183; New York City</span>
+              <ul class="mt-5" id="edition-items"></ul>
+            </div>
+          </div>
+          <div class="btn-row mt-5"><button class="btn" type="button" data-go="1">Back</button><button class="btn btn--primary" type="button" data-go="3">Continue to details</button></div>
+        </section>
+
+        <section class="panel" id="step-3" tabindex="-1" aria-labelledby="step-3-title" hidden>
+          <h2 id="step-3-title">3. Your details</h2>
+          <p>Required fields are marked with <span class="req" aria-hidden="true">*</span><span class="visually-hidden">an asterisk</span>. Made-up details are fine. What you type stays in this browser tab only, so the Back button can restore it.</p>
+          <div class="express" role="group" aria-labelledby="express-title">
+            <p class="express__title" id="express-title">Express checkout</p>
+            <div class="express__row">
+              <button class="wallet wallet--dark" type="button" data-wallet><svg class="wallet__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7a3 3 0 0 1 3-3h10a1 1 0 0 1 0 2H7a1 1 0 0 0 0 2h11a2 2 0 0 1 2 2v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16.5" cy="14" r="1.4" fill="currentColor"/></svg><span>Pay with phone wallet</span></button>
+              <button class="wallet wallet--light" type="button" data-wallet><svg class="wallet__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7a3 3 0 0 1 3-3h10a1 1 0 0 1 0 2H7a1 1 0 0 0 0 2h11a2 2 0 0 1 2 2v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16.5" cy="14" r="1.4" fill="currentColor"/></svg><span>Pay with browser wallet</span></button>
+            </div>
+            <p class="express__note" id="express-note" role="status"></p>
+            <p class="express__divider"><span>or enter your details</span></p>
+          </div>
+          <div class="notice" id="error-summary" tabindex="-1" role="alert" hidden></div>
+          <form id="details-form" novalidate>
+            <div class="field">
+              <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <span class="hint" id="name-hint">Any first name works.</span>
+              <input class="input" id="f-name" name="name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="name-hint name-error">
+              <p class="field-error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <span class="hint" id="email-hint">Used only to show the confirmation screen. Nothing is sent.</span>
+              <input class="input" id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-hint email-error">
+              <p class="field-error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-city">City you are most curious about</label>
+              <span class="hint" id="city-hint">Optional. Just for fun.</span>
+              <select class="input" id="f-city" name="city" aria-describedby="city-hint"><option value="">No preference</option></select>
+            </div>
+            <div class="btn-row"><button class="btn" type="button" data-go="2">Back</button><button class="btn btn--primary" type="submit">Review order</button></div>
+          </form>
+        </section>
+
+        <section class="panel" id="step-4" tabindex="-1" aria-labelledby="step-4-title" hidden>
+          <h2 id="step-4-title">4. Review and confirm</h2>
+          <p>Check your choices before you finish. Confirming will not place an order.</p>
+          <ul class="review-list" id="review-list"></ul>
+          <div class="notice" id="ack-summary" tabindex="-1" role="alert" hidden></div>
+          <form id="confirm-form" novalidate>
+            <div class="field">
+              <label><input type="checkbox" id="f-ack" name="ack" aria-describedby="ack-error"> I understand that no payment is taken and no order is placed. <span class="req" aria-hidden="true">*</span></label>
+              <p class="field-error" id="ack-error"></p>
+            </div>
+            <div class="btn-row"><button class="btn" type="button" data-go="3">Back</button><button class="btn btn--primary" type="submit">Finish</button></div>
+          </form>
+        </section>
+
+        <section class="panel" id="done" tabindex="-1" aria-labelledby="done-title" hidden>
+          <div class="success-mark" aria-hidden="true">&#10003;</div>
+          <img class="mascot mascot--sm" src="assets/svg/llama.svg" alt="" width="292" height="322">
+          <h2 id="done-title">All set</h2>
+          <p id="done-message">This is what a confirmation screen could look like.</p>
+          <ul class="review-list" id="done-list"></ul>
+          <div class="notice"><p><strong>No order was placed.</strong> No payment was taken, no box will ship and no account was created. Your details exist only in this browser tab until you start over or close it.</p></div>
+          <div class="btn-row mt-5"><a class="btn btn--primary" href="box.html">Explore the box</a><a class="btn" href="index.html">Back to home</a><button class="btn btn--ghost" type="button" id="start-over">Start over</button></div>
+        </section>
+      </div>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <dl>
+          <dt>Plan</dt><dd id="sum-plan">Monthly</dd>
+          <dt>Edition</dt><dd>New York City</dd>
+          <dt>Per box</dt><dd id="sum-per">$30</dd>
+          <dt>Billing</dt><dd id="sum-billing">Monthly</dd>
+          <dt class="total">Total</dt><dd class="total" id="sum-total">$30</dd>
+          <dt>Charged today</dt><dd>$0.00</dd>
+        </dl>
+        <p class="muted">Shipping included.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="peek peek--footer" aria-hidden="true"><span class="bubble">leaving already?</span><img src="assets/svg/llama-head.svg" alt="" width="114" height="136"></div>
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="wordmark" href="index.html"><img src="assets/svg/logo-light.svg" alt="Marlowby" width="304" height="64"></a>
+        <p>Explore your city, one box at a time. A monthly box of local products, small-business stories and a pocket guide from a different U.S. city.</p>
+      </div>
+      <nav aria-label="Explore">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="box.html">The Box</a></li>
+          <li><a href="cities.html">Cities</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="subscribe.html">Subscribe</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Information">
+        <h2>Information</h2>
+        <ul>
+          <li><a href="legal.html">Privacy, terms and photo credits</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="site-footer__small">&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+  </div>
+</footer>
+<script src="js/data.js" defer></script>
+<script src="js/art.js" defer></script>
+<script src="js/render.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/peek.js" defer></script>
+<script src="js/subscribe.js" defer></script>
+</body>
+</html>

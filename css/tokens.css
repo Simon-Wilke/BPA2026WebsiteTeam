@@ -1,0 +1,104 @@
+/* Marlowby design tokens: one place for color, type, spacing and shape. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("../assets/fonts/caveat-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Color */
+  --ink: #2b211c;
+  --ink-soft: #5a4d45;
+  --cream: #f5efe6;
+  --paper: #fbf7f0;
+  --terracotta: #df6b42;
+  --terracotta-deep: #a9401f;
+  --blue: #5b7fa3;
+  --blue-deep: #2f5278;
+  --sage: #a9b8a0;
+  --mustard: #e0a526;
+  --line: rgba(43, 33, 28, 0.14);
+
+  /* City accents (all pair with ink text) */
+  --city-nyc: #e0a526;
+  --city-chicago: #a9c0d6;
+  --city-new-orleans: #e8967a;
+  --city-san-francisco: #e7b7b0;
+  --city-nashville: #a9b8a0;
+  --city-austin: #f0cf9a;
+  --city-seattle: #b7d4d8;
+  --city-philadelphia: #cdbfd8;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Script", cursive;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 2.4vw + 1rem, 2.25rem);
+  --step-4: clamp(2.1rem, 3.6vw + 1rem, 3.5rem);
+  --step-5: clamp(2.7rem, 6.4vw + 0.6rem, 5.4rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* Shape */
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 28px;
+  --border: 2px solid var(--ink);
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --shadow-hard-lg: 7px 7px 0 var(--ink);
+  --shadow-soft: 0 10px 24px rgba(43, 33, 28, 0.22);
+  --sticker-edge: 6px solid #fff;
+
+  --container: 1180px;
+  --header-h: 72px;
+}

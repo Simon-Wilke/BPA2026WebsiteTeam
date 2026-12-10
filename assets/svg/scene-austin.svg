@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 172 172" width="172" height="172" role="img" aria-label="Marlo in a cowboy hat with bats flying behind">
+<defs><filter id="die" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#die)"><circle cx="130" cy="34" r="16" fill="#e0a526" stroke="#2b211c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#2b211c"><path d="M20 40c6-8 10-8 14 0c4-8 8-8 14 0c-6 2-8 6-14 6c-6 0-8-4-14-6Z"/><path d="M60 22c5-6 8-6 11 0c3-6 6-6 11 0c-5 2-6 5-11 5c-5 0-6-3-11-5Z"/><path d="M104 62c5-6 8-6 11 0c3-6 6-6 11 0c-5 2-6 5-11 5c-5 0-6-3-11-5Z"/></g><g transform="translate(80 100) rotate(0) scale(-0.9 0.9) translate(-192 -58)"><path d="M168 48C158 20 164 8 173 10C182 16 182 36 180 50Z" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M171 42C166 25 169 17 173 18C177 23 177 34 176 44Z" fill="#df6b42"/>
+<path d="M186 46C187 18 196 8 203 12C208 20 199 38 195 52Z" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190 42C191 24 196 17 200 19C202 25 198 36 195 46Z" fill="#df6b42"/>
+<ellipse cx="184" cy="64" rx="30" ry="24" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="214" cy="72" rx="19" ry="14" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="198" cy="68" rx="22" ry="17" fill="#fbf7f0"/>
+<circle cx="184" cy="42" r="10" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="170" cy="46" r="8" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="198" cy="44" r="8" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="184" cy="46" r="11" fill="#fbf7f0"/>
+<circle cx="199" cy="60" r="4.2" fill="#2b211c"/><circle cx="200.4" cy="58.6" r="1.4" fill="#fff"/>
+<circle cx="197" cy="76" r="6.5" fill="#e7b7b0" opacity="0.9"/>
+<ellipse cx="229" cy="70" rx="3.6" ry="2.8" fill="#2b211c"/>
+<path d="M213 82Q221 87 229 80" fill="none" stroke="#2b211c" stroke-width="3" stroke-linecap="round"/><path d="M160 44C160 22 208 22 208 44Z" fill="#df6b42" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M146 46C160 56 208 56 222 46C212 38 156 38 146 46Z" fill="#e0a526" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M40 150H120" stroke="#2b211c" stroke-width="4" stroke-linecap="round"/></g>
+</svg>

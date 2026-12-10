@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cities | Search Marlowby's featured and upcoming city boxes</title>
+<meta name="description" content="Search and filter Marlowby's launch cities and upcoming editions, including New York City, Chicago, New Orleans, San Francisco and Nashville.">
+<meta name="theme-color" content="#f5efe6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marlowby">
+<meta property="og:title" content="Cities | Search Marlowby's featured and upcoming city boxes">
+<meta property="og:description" content="Search and filter Marlowby's launch cities and upcoming editions, including New York City, Chicago, New Orleans, San Francisco and Nashville.">
+<meta property="og:image" content="assets/img/og-marlowby.jpg">
+<meta property="og:image:alt" content="Marlowby sticker collage of city photos and a postcard">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+
+<link rel="stylesheet" href="css/pages.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="index.html"><img src="assets/svg/logo.svg" alt="Marlowby" width="304" height="64"></a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Home</a></li>
+        <li><a class="site-nav__link" href="how-it-works.html">How It Works</a></li>
+        <li><a class="site-nav__link" href="box.html">The Box</a></li>
+        <li><a class="site-nav__link" href="cities.html" aria-current="page">Cities</a></li>
+        <li><a class="site-nav__link" href="our-story.html">Our Story</a></li>
+        <li class="site-nav__cta"><a class="btn btn--primary btn--small" href="subscribe.html">Subscribe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="peek peek--head" aria-hidden="true"><span class="bubble">psst. try typing &lsquo;jazz&rsquo;.</span><img src="assets/svg/llama-head.svg" alt="" width="114" height="136"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><span aria-current="page">Cities</span></li></ol></nav>
+    <h1>Cities</h1>
+    <p class="lede">Five launch cities and three coming soon. Search by city, state or what the place is known for, like &ldquo;jazz&rdquo; or &ldquo;fog.&rdquo;</p>
+  </div>
+</div>
+
+<section class="section section--tight" aria-label="City search and results">
+  <div class="container">
+    <div class="finder" role="search">
+      <div class="field field--flush">
+        <label for="city-search">Search cities</label>
+        <span class="hint" id="search-hint">Try a city, a state or a keyword such as bagel, jazz or coffee.</span>
+        <div class="search">
+          <input class="input" id="city-search" type="search" name="q" autocomplete="off" aria-describedby="search-hint" placeholder="Search cities">
+          <button class="btn" type="button" id="search-clear">Clear</button>
+        </div>
+      </div>
+      <fieldset class="filter-group">
+        <legend>Region</legend>
+        <div class="chips" id="region-chips">
+          <button class="chip" type="button" data-value="all" aria-pressed="true">All regions</button>
+          <button class="chip" type="button" data-value="Northeast" aria-pressed="false">Northeast</button>
+          <button class="chip" type="button" data-value="Midwest" aria-pressed="false">Midwest</button>
+          <button class="chip" type="button" data-value="South" aria-pressed="false">South</button>
+          <button class="chip" type="button" data-value="West" aria-pressed="false">West</button>
+        </div>
+      </fieldset>
+      <fieldset class="filter-group">
+        <legend>Status</legend>
+        <div class="chips" id="status-chips">
+          <button class="chip" type="button" data-value="all" aria-pressed="true">All cities</button>
+          <button class="chip" type="button" data-value="launch" aria-pressed="false">Launch cities</button>
+          <button class="chip" type="button" data-value="soon" aria-pressed="false">Coming soon</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <h2 class="visually-hidden">City results</h2>
+    <p class="results-status" id="results-status" role="status" aria-live="polite"></p>
+    <div class="grid grid--auto" id="city-results"><p class="noscript-msg">Turn on JavaScript to search the cities.</p></div>
+    <div class="empty-state" id="empty-state" hidden>
+      <img class="mascot mascot--sm" src="assets/svg/llama-lost.svg" alt="" width="316" height="354">
+      <h2>No cities found</h2>
+      <p id="empty-message">We could not find a city that matches your search.</p>
+      <p><button class="btn btn--primary" type="button" id="reset-all">Show all cities</button></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="peek peek--footer" aria-hidden="true"><span class="bubble">leaving already?</span><img src="assets/svg/llama-head.svg" alt="" width="114" height="136"></div>
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="wordmark" href="index.html"><img src="assets/svg/logo-light.svg" alt="Marlowby" width="304" height="64"></a>
+        <p>Explore your city, one box at a time. A monthly box of local products, small-business stories and a pocket guide from a different U.S. city.</p>
+      </div>
+      <nav aria-label="Explore">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="box.html">The Box</a></li>
+          <li><a href="cities.html">Cities</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="subscribe.html">Subscribe</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Information">
+        <h2>Information</h2>
+        <ul>
+          <li><a href="legal.html">Privacy, terms and photo credits</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="site-footer__small">&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+  </div>
+</footer>
+<script src="js/data.js" defer></script>
+<script src="js/art.js" defer></script>
+<script src="js/render.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/peek.js" defer></script>
+<script src="js/cities.js" defer></script>
+</body>
+</html>

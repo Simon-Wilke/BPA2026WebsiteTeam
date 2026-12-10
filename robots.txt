@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://simon-wilke.github.io/BPA2026WebsiteTeam/sitemap.xml

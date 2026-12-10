@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 172 172" width="172" height="172" role="img" aria-label="Marlo on top of the Space Needle in Seattle">
+<defs><filter id="die" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#die)"><g transform="translate(80 46) rotate(0) scale(-0.55 0.55) translate(-192 -58)"><path d="M168 48C158 20 164 8 173 10C182 16 182 36 180 50Z" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M171 42C166 25 169 17 173 18C177 23 177 34 176 44Z" fill="#df6b42"/>
+<path d="M186 46C187 18 196 8 203 12C208 20 199 38 195 52Z" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190 42C191 24 196 17 200 19C202 25 198 36 195 46Z" fill="#df6b42"/>
+<ellipse cx="184" cy="64" rx="30" ry="24" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="214" cy="72" rx="19" ry="14" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="198" cy="68" rx="22" ry="17" fill="#fbf7f0"/>
+<circle cx="184" cy="42" r="10" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="170" cy="46" r="8" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="198" cy="44" r="8" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="184" cy="46" r="11" fill="#fbf7f0"/>
+<circle cx="199" cy="60" r="4.2" fill="#2b211c"/><circle cx="200.4" cy="58.6" r="1.4" fill="#fff"/>
+<circle cx="197" cy="76" r="6.5" fill="#e7b7b0" opacity="0.9"/>
+<ellipse cx="229" cy="70" rx="3.6" ry="2.8" fill="#2b211c"/>
+<path d="M213 82Q221 87 229 80" fill="none" stroke="#2b211c" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M70 148 74 92H86L90 148" fill="#a9b8a0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M74 92 80 60 86 92" fill="#a9b8a0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="80" cy="66" rx="40" ry="9" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50 66C52 52 108 52 110 66" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 70C70 76 90 76 100 70" fill="none" stroke="#df6b42" stroke-width="5" stroke-linecap="round"/>
+<path d="M58 148H102" stroke="#2b211c" stroke-width="4" stroke-linecap="round"/></g>
+</svg>
