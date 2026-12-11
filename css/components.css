@@ -570,6 +570,7 @@
 
 /* ---------- Footer ---------- */
 .site-footer {
+  position: relative;
   margin-top: var(--space-8);
   padding-block: var(--space-7) var(--space-5);
   color: var(--cream);

@@ -119,9 +119,10 @@
   }
 
   // Ease toward the scroll position so wheel steps feel smooth.
-  var cur = 0, raf = 0;
+  var cur = 0, raf = 0, on = false;
   function tick() {
     raf = 0;
+    if (!on) { return; }   // a frame queued just before the animation turned off
     var target = progress();
     cur += (target - cur) * 0.18;
     if (Math.abs(target - cur) < 0.0005) { cur = target; }
@@ -148,14 +149,16 @@
   function disable() {
     root.classList.remove("hs");
     window.removeEventListener("scroll", kick);
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
     reset();
     float.classList.remove("is-moving", "is-done");
   }
-  window.addEventListener("resize", function () { if (root.classList.contains("hs")) { measure(); kick(); } });
+  // Resize can fire before the media query's change event, so settle on/off
+  // first; only re-measure if the animation is still running.
+  window.addEventListener("resize", function () { onChange(); if (on) { measure(); kick(); } });
   // Runs only on wide screens, without reduced motion, and while the
   // "Pause animations" switch (js/motion.js) is off.
   function allowed() { return mq.matches && !root.classList.contains("motion-off"); }
-  var on = false;
   var onChange = function () {
     if (allowed() && !on) { on = true; enable(); }
     else if (!allowed() && on) { on = false; disable(); }

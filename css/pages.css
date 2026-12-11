@@ -716,7 +716,7 @@
 
 .peek {
   position: absolute;
-  z-index: 5;
+  z-index: 20;
   pointer-events: none;
 }
 
@@ -739,21 +739,29 @@
 
 .peek--section { right: 2.5rem; bottom: 100%; }
 
-.page-head { position: relative; overflow: hidden; }
+.page-head { position: relative; }
 
 .peek--head { right: max(1.5rem, calc((100% - var(--container)) / 2 + 1rem)); bottom: 0; }
 
 .peek--footer { right: max(1.5rem, 9%); bottom: 100%; }
 
-.js .peek img { transform: translateY(45%); transition: transform 0.5s cubic-bezier(.2,.8,.3,1.2); }
+/* Marlo hides behind the wall he peeks over. The image moves down 45% and
+   clips its own bottom 45% with the same timing, so the cut edge stays on
+   the wall line the whole way. Nothing else clips, so his bubble can sit on
+   top of the content below. */
+.js .peek img {
+  transform: translateY(45%);
+  clip-path: inset(0 0 45% 0);
+  transition: transform 0.5s cubic-bezier(.2,.8,.3,1.2), clip-path 0.5s cubic-bezier(.2,.8,.3,1.2);
+}
 .js .peek .bubble { --s: 0.6; opacity: 0; transition: opacity 0.3s ease 0.35s, transform 0.4s cubic-bezier(.2,.8,.3,1.4) 0.35s; }
-.js .peek.is-in img { transform: none; }
+.js .peek.is-in img { transform: none; clip-path: inset(0 0 0 0); }
 .js .peek.is-in .bubble { --s: 1; opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .peek img,
   .js .peek .bubble { transition: none; opacity: 1; --s: 1; }
-  .js .peek img { transform: none; }
+  .js .peek img { transform: none; clip-path: none; }
 }
 
 @media (max-width: 900px) {
@@ -920,3 +928,203 @@
   border: 2px solid var(--ink);
   border-radius: 50%;
 }
+
+/* ---------- Brand guidelines (brand.html) ---------- */
+.brand-traits { padding: 0; list-style: none; }
+.brand-traits li { margin-bottom: var(--space-2); }
+.brand-traits strong {
+  display: inline-block;
+  min-width: 4.5rem;
+  margin-right: var(--space-2);
+  padding: 0 0.5rem;
+  background: var(--mustard);
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  text-align: center;
+}
+.brand-logos {
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 1fr;
+  gap: var(--space-5);
+  margin: 0 0 var(--space-6);
+}
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: var(--border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+.brand-logo img {
+  box-sizing: content-box;
+  width: min(100%, 240px);
+  height: auto;
+  margin: auto;
+  padding: var(--space-7) var(--space-5);
+}
+.brand-logo--mark img { width: 64px; }
+.brand-logo--light { background: var(--cream); }
+.brand-logo--dark { background: var(--ink); }
+.brand-logo--mark { background: var(--paper); }
+.brand-logo figcaption {
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border-top: var(--border);
+}
+.brand-rules { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.brand-rules h3 { font-size: var(--step-1); margin-bottom: var(--space-3); }
+.brand-list { padding: 0; list-style: none; }
+.brand-list li { position: relative; margin-bottom: var(--space-2); padding-left: 2rem; }
+.brand-list li::before {
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.brand-list--do li::before { content: "\2713"; background: var(--sage); }
+.brand-list--dont li::before { content: "\2715"; background: var(--terracotta); }
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+.swatch__chip {
+  display: flex;
+  align-items: flex-end;
+  height: 96px;
+  padding: var(--space-3);
+  border-bottom: var(--border);
+}
+.swatch__sample { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1; color: var(--ink); }
+.swatch__sample--light { color: var(--cream); }
+.swatch__body { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-4) var(--space-4); }
+.swatch__name { font-size: 1.05rem; }
+.swatch__body code { font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
+.swatch__role { font-size: 0.92rem; }
+.swatch__pair { margin-top: var(--space-1); font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+.brand-note { color: var(--ink-soft); }
+.type-specimens { display: grid; gap: var(--space-4); }
+.type-specimen {
+  padding: var(--space-5);
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius-m);
+}
+.type-specimen p { max-width: none; }
+.type-specimen__sample { margin-bottom: var(--space-3); color: var(--ink); }
+.type-specimen__sample--display { font-family: var(--font-display); font-weight: 800; font-size: var(--step-4); line-height: 1.05; letter-spacing: -0.02em; }
+.type-specimen__sample--body { font-size: var(--step-1); max-width: 42rem !important; }
+.type-specimen__sample--hand { font-family: var(--font-hand); font-weight: 700; font-size: var(--step-4); line-height: 1; color: var(--terracotta-deep); }
+.type-specimen__meta { margin: 0; padding-top: var(--space-3); border-top: 2px dashed var(--line); font-size: 0.95rem; }
+.voice-table-wrap { overflow-x: auto; }
+.voice-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+.voice-table th,
+.voice-table td { padding: var(--space-3) var(--space-4); text-align: left; vertical-align: top; border-bottom: 2px solid var(--line); }
+.voice-table tr:last-child td { border-bottom: 0; }
+.voice-table th { background: var(--mustard); border-bottom: var(--border); }
+.voice-table td:first-child { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--terracotta-deep); }
+.voice-table td:last-child { font-weight: 700; }
+.kit {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kit__item { display: flex; flex-direction: column; gap: var(--space-1); }
+.kit__item > span:last-child { font-size: 0.95rem; color: var(--ink-soft); }
+.kit__demo {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  margin-bottom: var(--space-3);
+}
+.kit__demo--card { background: var(--paper); border: var(--border); border-radius: var(--radius-m); box-shadow: var(--shadow-hard); }
+.kit__demo--pill { justify-items: start; }
+.kit__demo--pill span {
+  padding: 0.7rem 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--terracotta);
+  border: var(--border);
+  border-radius: 99px;
+  box-shadow: var(--shadow-hard);
+}
+.kit__demo--photo {
+  width: 70%;
+  background: linear-gradient(var(--blue) 0 60%, var(--sage) 60%);
+  border: 6px solid #fff;
+  border-radius: var(--radius-s);
+  box-shadow: 0 0 0 2px var(--ink), var(--shadow-soft);
+  transform: rotate(-6deg);
+}
+.kit__demo--tape {
+  position: relative;
+  width: 70%;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-s);
+}
+.kit__demo--tape::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 46%;
+  height: 22px;
+  background: rgba(224, 165, 38, 0.88);
+  border: 1px solid rgba(43, 33, 28, 0.25);
+  transform: translateX(-50%) rotate(-4deg);
+}
+.kit__demo--tape::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -14px;
+  width: 52px;
+  height: 52px;
+  background: var(--mustard);
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px var(--mustard), inset 0 0 0 7px var(--ink);
+}
+.brand-marlo { width: min(220px, 60%); margin-top: var(--space-5); }
+@media (max-width: 860px) {
+  .brand-logos,
+  .brand-rules { grid-template-columns: 1fr; }
+}
+.prose .eyebrow + h2 { margin-top: 0; }

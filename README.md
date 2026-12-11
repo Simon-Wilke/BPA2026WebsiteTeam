@@ -21,7 +21,7 @@ Push the project root to a repository and enable Pages for that branch. All path
 - `tools/check-site.mjs`: optional checker for links, anchors, metadata and data integrity. Run `node tools/check-site.mjs`.
 
 ## Accessibility
-The site targets WCAG 2.2 Level AA; the public statement is `accessibility.html`. Things to keep when editing:
+The site targets WCAG 2.2 Level AA; the public statement is `accessibility.html`. Brand rules (logo, color, type, voice, Marlo) are on `brand.html`. Things to keep when editing:
 - Every page's `<head>` has a one-line script that reads the "Pause animations" choice (`localStorage` key `marlowby-motion`) before anything draws. Keep it on new pages, along with `js/motion.js` and the footer switch.
 - New animations must stop under both `@media (prefers-reduced-motion: reduce)` and `html.motion-off` (the global rules in `css/base.css` already cover CSS animations and transitions).
 - Decorative art gets `aria-hidden="true"`; if it shows real information (like the makers on the hero shipping tag), that information must also be in the page text.
