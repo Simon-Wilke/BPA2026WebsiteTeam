@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/components.css">
 
 <link rel="stylesheet" href="css/pages.css">
-<script>document.documentElement.className = "js";</script>
+<script>(function(d){var m="";try{m=localStorage.getItem("marlowby-motion")}catch(e){}d.className="js"+(m==="off"?" motion-off":"")})(document.documentElement);</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -59,7 +59,7 @@
     <p>The website was developed with help from an AI coding assistant. The team documents AI use separately in the form the competition requires.</p>
     <h2 id="credits">Photo credits</h2>
     <p>Photographs come from Wikimedia Commons under CC0, public domain or Creative Commons Attribution (CC BY) terms. The images are cropped, resized and rotated in the layout.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="credits">
       <table class="credits">
         <caption class="visually-hidden">Photo credits</caption>
         <thead><tr><th scope="col">Photo</th><th scope="col">Creator</th><th scope="col">License</th><th scope="col">Source</th></tr></thead>
@@ -106,10 +106,14 @@
         <h2>Information</h2>
         <ul>
           <li><a href="legal.html">Privacy, terms and photo credits</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </nav>
     </div>
-    <p class="site-footer__small">&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+    <div class="site-footer__small">
+      <p>&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+      <button class="motion-toggle motion-toggle--dark" type="button" aria-pressed="false"><span class="motion-toggle__track" aria-hidden="true"></span>Pause animations</button>
+    </div>
   </div>
 </footer>
 <script src="js/data.js" defer></script>
@@ -118,5 +122,6 @@
 <script src="js/nav.js" defer></script>
 <script src="js/peek.js" defer></script>
 
+<script src="js/motion.js" defer></script>
 </body>
 </html>

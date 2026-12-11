@@ -13,6 +13,9 @@
   var planParam = params.get("plan");
   if (planParam && data.plan(planParam)) { state.plan = planParam; }
   if (!data.plan(state.plan)) { state.plan = "monthly"; }
+  var promoParam = params.get("promo");
+  var promoFromLink = !!(promoParam && data.promo(promoParam));
+  if (promoFromLink) { state.promo = data.promo(promoParam).code; }
 
   // ---------- storage ----------
   function load() {
@@ -24,10 +27,11 @@
         name: typeof parsed.name === "string" ? parsed.name : "",
         email: typeof parsed.email === "string" ? parsed.email : "",
         city: typeof parsed.city === "string" ? parsed.city : "",
+        promo: typeof parsed.promo === "string" && data.promo(parsed.promo) ? data.promo(parsed.promo).code : "",
         completed: parsed.completed === true
       };
     } catch (e) {
-      return { plan: "monthly", name: "", email: "", city: "", completed: false };
+      return { plan: "monthly", name: "", email: "", city: "", promo: "", completed: false };
     }
   }
 
@@ -54,6 +58,13 @@
 
   // ---------- helpers ----------
   function money(n) { return "$" + n.toFixed(Number.isInteger(n) ? 0 : 2); }
+  // Plan price with any promo applied, rounded to the cent.
+  function pricing() {
+    var plan = data.plan(state.plan);
+    var promo = data.promo(state.promo);
+    var discount = promo ? Math.round(plan.total * promo.percent) / 100 : 0;
+    return { plan: plan, promo: promo, discount: discount, total: Math.round((plan.total - discount) * 100) / 100 };
+  }
 
   function el(tag, text, className) {
     var node = document.createElement(tag);
@@ -70,10 +81,15 @@
   }
 
   function fillSummaryList(list) {
-    var plan = data.plan(state.plan);
+    var price = pricing();
+    var plan = price.plan;
     var cityName = state.city ? (data.city(state.city) || {}).name : "No preference";
     list.textContent = "";
     row(list, "Plan", plan.name + " (" + money(plan.total) + " total)");
+    if (price.promo) {
+      row(list, "Promo", price.promo.code + " (\u2212" + money(price.discount) + ")");
+      row(list, "Total after promo", money(price.total));
+    }
     row(list, "Edition", "Edition 01: New York City");
     row(list, "Name", state.name || "Not entered");
     row(list, "Email", state.email || "Not entered");
@@ -111,12 +127,55 @@
   }
 
   function updateSummary() {
-    var plan = data.plan(state.plan);
+    var price = pricing();
+    var plan = price.plan;
     $("sum-plan").textContent = plan.name;
     $("sum-per").textContent = money(plan.perMonth);
     $("sum-billing").textContent = plan.months === 1 ? "Monthly" : "Once, for " + plan.months + " editions";
-    $("sum-total").textContent = money(plan.total);
+    Array.prototype.forEach.call(document.querySelectorAll(".sum-discount"), function (n) { n.hidden = !price.promo; });
+    $("sum-promo-code").textContent = price.promo ? "(" + price.promo.code + ")" : "";
+    $("sum-discount").textContent = price.promo ? "\u2212" + money(price.discount) : "";
+    $("sum-total").textContent = money(price.total);
+    renderPromo();
   }
+  // ---------- promo code ----------
+  var promoForm = $("promo-form");
+  var promoInput = $("f-promo");
+  var promoMsg = $("promo-msg");
+  function promoMessage(text, isError) {
+    promoMsg.textContent = text;
+    promoMsg.classList.toggle("is-error", !!isError);
+    if (isError) { promoInput.setAttribute("aria-invalid", "true"); } else { promoInput.removeAttribute("aria-invalid"); }
+  }
+  function renderPromo() {
+    var promo = data.promo(state.promo);
+    $("promo-applied").hidden = !promo;
+    promoForm.querySelector(".promo__row").hidden = !!promo;
+    $("promo-applied-code").textContent = promo ? promo.code : "";
+    $("promo-applied-label").textContent = promo ? promo.label : "";
+    $("promo-remove").setAttribute("aria-label", promo ? "Remove promo code " + promo.code : "Remove promo code");
+  }
+  promoForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var value = promoInput.value.trim();
+    if (!value) { promoMessage("Enter a promo code.", true); promoInput.focus(); return; }
+    var promo = data.promo(value);
+    if (!promo) { promoMessage("That code doesn\u2019t work. Check the spelling and try again.", true); promoInput.focus(); return; }
+    state.promo = promo.code;
+    save();
+    promoInput.value = "";
+    updateSummary();
+    promoMessage(promo.code + " applied: " + promo.label + ".", false);
+    $("promo-remove").focus();
+  });
+  promoInput.addEventListener("input", function () { if (promoInput.getAttribute("aria-invalid")) { promoMessage("", false); } });
+  $("promo-remove").addEventListener("click", function () {
+    state.promo = "";
+    save();
+    updateSummary();
+    promoMessage("Promo code removed.", false);
+    promoInput.focus();
+  });
 
   function renderEdition() {
     var list = $("edition-items");
@@ -255,7 +314,8 @@
 
   $("start-over").addEventListener("click", function () {
     clear();
-    state = { plan: "monthly", name: "", email: "", city: "", completed: false };
+    state = { plan: "monthly", name: "", email: "", city: "", promo: "", completed: false };
+    promoMessage("", false);
     nameInput.value = "";
     emailInput.value = "";
     citySelect.value = "";
@@ -322,5 +382,6 @@
   renderEdition();
   renderCities();
   updateSummary();
+  if (promoFromLink) { save(); promoMessage("Applied from Marlo\u2019s link.", false); }
   route(false);
 })();

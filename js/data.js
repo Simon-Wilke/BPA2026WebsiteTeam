@@ -270,6 +270,11 @@
     { id: "six-month", name: "6-Month", total: 162, months: 6, perMonth: 27, blurb: "Six editions in a row, paid up front. Saves $18 over monthly.", highlight: "Lowest price per box" }
   ];
 
+  // Promo codes the checkout accepts. Codes are matched case-insensitively.
+  // LLAMADRAMA is what Marlo hands over on the homepage when you poke him too much.
+  var PROMOS = [
+    { code: "LLAMADRAMA", percent: 15, label: "15% off your first payment", source: "Marlo, after one poke too many" }
+  ];
   var EDITION = {
     label: "Edition 01",
     cityId: "nyc",
@@ -291,9 +296,15 @@
     makers: MAKERS,
     items: ITEMS,
     plans: PLANS,
+    promos: PROMOS,
     edition: EDITION,
     city: function (id) { return byId(CITIES, id); },
     maker: function (id) { return byId(MAKERS, id); },
-    plan: function (id) { return byId(PLANS, id); }
+    plan: function (id) { return byId(PLANS, id); },
+    promo: function (code) {
+      var c = String(code || "").trim().toUpperCase();
+      for (var i = 0; i < PROMOS.length; i++) { if (PROMOS[i].code === c) { return PROMOS[i]; } }
+      return null;
+    }
   };
 })(window);

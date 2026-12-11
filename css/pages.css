@@ -546,6 +546,39 @@
   color: var(--ink);
 }
 
+/* Promo code in the order summary */
+.promo { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 2px dashed var(--line); }
+.promo label { display: block; margin-bottom: var(--space-2); font-weight: 700; }
+.promo__row { display: flex; gap: var(--space-2); }
+.promo__row .input { min-width: 0; text-transform: uppercase; letter-spacing: 0.06em; }
+.promo__row .btn { flex: none; }
+.promo__applied {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--cream);
+  border: var(--border);
+  border-radius: var(--radius-s);
+}
+.promo__applied[hidden],
+.promo__row[hidden] { display: none; }
+.promo__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.promo__msg { margin: var(--space-2) 0 0; font-size: 0.95rem; font-weight: 700; }
+.promo__msg:empty { display: none; }
+.promo__msg.is-error { color: var(--terracotta-deep); }
+.summary .sum-discount { color: var(--terracotta-deep); }
+.summary dd.sum-discount { color: var(--terracotta-deep); }
 .review-list {
   margin: 0 0 var(--space-5);
   padding: 0;
@@ -859,4 +892,31 @@
 
 @media (max-width: 560px) {
   .express__row { grid-template-columns: 1fr; }
+}
+
+/* Accessibility statement: feature list in the site's sticker style */
+.a11y-list { padding: 0; list-style: none; }
+.a11y-list li {
+  position: relative;
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) 3rem;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-m);
+}
+.a11y-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0.85rem;
+  top: 0.8rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--mustard);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
 }

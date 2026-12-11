@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/components.css">
 
 <link rel="stylesheet" href="css/pages.css">
-<script>document.documentElement.className = "js";</script>
+<script>(function(d){var m="";try{m=localStorage.getItem("marlowby-motion")}catch(e){}d.className="js"+(m==="off"?" motion-off":"")})(document.documentElement);</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -156,10 +156,23 @@
           <dt>Edition</dt><dd>New York City</dd>
           <dt>Per box</dt><dd id="sum-per">$30</dd>
           <dt>Billing</dt><dd id="sum-billing">Monthly</dd>
+          <dt class="sum-discount" hidden>Promo <span id="sum-promo-code"></span></dt><dd class="sum-discount" id="sum-discount" hidden></dd>
           <dt class="total">Total</dt><dd class="total" id="sum-total">$30</dd>
           <dt>Charged today</dt><dd>$0.00</dd>
         </dl>
         <p class="muted">Shipping included.</p>
+        <form class="promo" id="promo-form" novalidate>
+          <label for="f-promo">Promo code</label>
+          <div class="promo__row">
+            <input class="input" id="f-promo" name="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-describedby="promo-msg">
+            <button class="btn btn--small" type="submit" id="promo-apply">Apply</button>
+          </div>
+          <div class="promo__applied" id="promo-applied" hidden>
+            <span><strong id="promo-applied-code"></strong> <span id="promo-applied-label"></span></span>
+            <button class="promo__remove" type="button" id="promo-remove">Remove</button>
+          </div>
+          <p class="promo__msg" id="promo-msg" role="status"></p>
+        </form>
       </aside>
     </div>
   </div>
@@ -188,10 +201,14 @@
         <h2>Information</h2>
         <ul>
           <li><a href="legal.html">Privacy, terms and photo credits</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </nav>
     </div>
-    <p class="site-footer__small">&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+    <div class="site-footer__small">
+      <p>&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+      <button class="motion-toggle motion-toggle--dark" type="button" aria-pressed="false"><span class="motion-toggle__track" aria-hidden="true"></span>Pause animations</button>
+    </div>
   </div>
 </footer>
 <script src="js/data.js" defer></script>
@@ -200,5 +217,6 @@
 <script src="js/nav.js" defer></script>
 <script src="js/peek.js" defer></script>
 <script src="js/subscribe.js" defer></script>
+<script src="js/motion.js" defer></script>
 </body>
 </html>

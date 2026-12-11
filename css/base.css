@@ -26,6 +26,7 @@ body {
   background-size: 48px 48px;
   background-attachment: fixed;
   overflow-x: hidden;
+  overflow-wrap: break-word;
 }
 
 img,
@@ -201,4 +202,15 @@ ol {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* "Pause animations" switch (js/motion.js). Same effect as the system
+   reduce-motion setting, for visitors who want it on this site only. */
+html.motion-off { scroll-behavior: auto; }
+.motion-off *,
+.motion-off *::before,
+.motion-off *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
 }

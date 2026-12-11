@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/hero.css">
 <link rel="stylesheet" href="css/pages.css">
-<script>document.documentElement.className = "js";</script>
+<script>(function(d){var m="";try{m=localStorage.getItem("marlowby-motion")}catch(e){}var off=m==="off";d.className="js"+(off?" motion-off":"")+(!off&&window.matchMedia&&matchMedia("(min-width: 981px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)").matches?" hs":"")})(document.documentElement);</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -52,25 +52,108 @@
       </div>
       <p class="hero__note">Next month&rsquo;s city is a secret.</p>
     </div>
-    <div class="collage" aria-hidden="true">
-      <div class="piece p-sf piece--photo"><picture><source type="image/webp" srcset="assets/img/san-francisco-painted-ladies.webp"><img src="assets/img/san-francisco-painted-ladies.jpg" alt="" width="1400" height="1008" ></picture></div>
-      <div class="piece p-postcard">
+    <div class="collage">
+      <div aria-hidden="true" class="piece p-sf piece--photo"><picture><source type="image/webp" srcset="assets/img/san-francisco-painted-ladies.webp"><img src="assets/img/san-francisco-painted-ladies.jpg" alt="" width="1400" height="1008" ></picture></div>
+      <div aria-hidden="true" class="piece p-postcard">
         <div class="p-postcard__photo"><picture><source type="image/webp" srcset="assets/img/nyc-skyline.webp"><img src="assets/img/nyc-skyline.jpg" alt="" width="1600" height="853" fetchpriority="high"></picture></div>
         <div class="p-postcard__cap"><span>Greetings from NYC!</span><small>Edition 01</small></div>
       </div>
-      <div class="piece p-taxi piece--photo"><picture><source type="image/webp" srcset="assets/img/nyc-taxi.webp"><img src="assets/img/nyc-taxi.jpg" alt="" width="1100" height="825" ></picture></div>
-      <div class="piece p-bagel piece--photo"><picture><source type="image/webp" srcset="assets/img/nyc-bagel.webp"><img src="assets/img/nyc-bagel.jpg" alt="" width="1000" height="750" ></picture></div>
-      <div class="piece p-nola piece--photo"><picture><source type="image/webp" srcset="assets/img/new-orleans-balcony.webp"><img src="assets/img/new-orleans-balcony.jpg" alt="" width="1400" height="1050" ></picture></div>
-      <div class="piece p-ticket piece--svg">
+      <div aria-hidden="true" class="piece p-taxi piece--photo"><picture><source type="image/webp" srcset="assets/img/nyc-taxi.webp"><img src="assets/img/nyc-taxi.jpg" alt="" width="1100" height="825" ></picture></div>
+      <div aria-hidden="true" class="piece p-bagel piece--photo"><picture><source type="image/webp" srcset="assets/img/nyc-bagel.webp"><img src="assets/img/nyc-bagel.jpg" alt="" width="1000" height="750" ></picture></div>
+      <div aria-hidden="true" class="piece p-nola piece--photo"><picture><source type="image/webp" srcset="assets/img/new-orleans-balcony.webp"><img src="assets/img/new-orleans-balcony.jpg" alt="" width="1400" height="1050" ></picture></div>
+      <div aria-hidden="true" class="piece p-ticket piece--svg">
         <svg viewBox="0 0 300 130" focusable="false"><path d="M10 10H290V45a15 15 0 0 0 0 40v35H10V85a15 15 0 0 0 0-40z" fill="#df6b42" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/><path d="M215 16v98" stroke="#2b211c" stroke-width="3" stroke-dasharray="6 6"/><text x="26" y="54" font-size="30" fill="#2b211c">ADMIT ONE</text><text x="26" y="82" font-size="15" fill="#2b211c">EDITION 01 &#183; NEW YORK</text><text x="26" y="104" font-size="12" fill="#2b211c">MONTHLY CITY BOX</text><text x="228" y="78" font-size="38" fill="#2b211c">01</text></svg>
       </div>
-      <div class="piece p-stamp piece--svg">
+      <div aria-hidden="true" class="piece p-stamp piece--svg">
         <svg viewBox="0 0 120 120" focusable="false"><circle cx="60" cy="60" r="54" fill="#e0a526" stroke="#2b211c" stroke-width="4"/><circle cx="60" cy="60" r="43" fill="none" stroke="#2b211c" stroke-width="2" stroke-dasharray="3 4"/><text x="60" y="54" text-anchor="middle" font-size="16" fill="#2b211c">NEW CITY</text><text x="60" y="72" text-anchor="middle" font-size="14" fill="#2b211c">EVERY</text><text x="60" y="88" text-anchor="middle" font-size="14" fill="#2b211c">MONTH</text></svg>
       </div>
-      <div class="piece p-pin piece--svg">
+      <div aria-hidden="true" class="piece p-pin piece--svg">
         <svg viewBox="0 0 60 80" focusable="false"><path d="M30 4C16 4 6 14 6 28c0 20 24 46 24 46s24-26 24-46C54 14 44 4 30 4z" fill="#5b7fa3" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/><circle cx="30" cy="28" r="9" fill="#f5efe6" stroke="#2b211c" stroke-width="3"/></svg>
       </div>
-      <div class="piece p-llama"><img src="assets/svg/llama.svg" alt="" width="292" height="322" loading="eager"><span class="bubble bubble--right">brb, exploring</span></div>
+      <svg aria-hidden="true" class="hs-twine" viewBox="0 0 100 102" preserveAspectRatio="none" focusable="false"><path d="M65.6 58.8C61 55.5 57 56.5 54.5 61.2" fill="none" stroke="#a9401f" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <div aria-hidden="true" class="hs-tag">
+        <span class="hs-tag__hole"></span>
+        <p class="hs-tag__row"><span class="hs-tag__k">Ship to</span><span class="hs-tag__hand">you, at home</span></p>
+        <p class="hs-tag__row"><span class="hs-tag__k">From</span><span>5 NYC makers</span></p>
+        <ul class="hs-tag__list">
+          <li>Second Avenue Crisp Co.</li>
+          <li>Grand Concourse Paper Works</li>
+          <li>Gowanus Wick &amp; Co.</li>
+          <li>Queensbridge Print Club</li>
+          <li>Red Hook Enamel Studio</li>
+        </ul>
+        <p class="hs-tag__foot"><span>6 items inside</span><span>Edition 01</span></p>
+      </div>
+      <div aria-hidden="true" class="hs-door">
+        <svg viewBox="0 0 400 312" focusable="false">
+          <defs><pattern id="hs-brick" width="40" height="24" patternUnits="userSpaceOnUse"><path d="M0 23.5h40M0 11.5h40M20 0v11.5M0 12v11.5M40 12v11.5" stroke="#2b211c" stroke-opacity=".14" stroke-width="1.5" fill="none"/></pattern></defs>
+          <path d="M0 312V20Q0 4 16 4h368q16 0 16 16v292z" fill="#c47f62"/>
+          <path d="M0 312V20Q0 4 16 4h368q16 0 16 16v292z" fill="url(#hs-brick)"/>
+          <path d="M0 312V20Q0 4 16 4h368q16 0 16 16v292" fill="none" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M2 22h396v12H2z" fill="#a9401f" stroke="#2b211c" stroke-width="3"/>
+          <!-- door surround, transom and door (centre of the house) -->
+          <g transform="translate(142 0)">
+            <path d="M14 312V60h126v252" fill="#fbf7f0" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M8 52h138v12H8z" fill="#fbf7f0" stroke="#2b211c" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="26" y="72" width="102" height="30" rx="3" fill="#5b7fa3" stroke="#2b211c" stroke-width="3"/>
+            <text x="77" y="95" text-anchor="middle" font-size="22" fill="#fbf7f0">No. 01</text>
+            <path d="M26 312V110h102v202" fill="#2f5278" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="38" y="122" width="78" height="64" rx="4" fill="none" stroke="#2b211c" stroke-opacity=".55" stroke-width="3"/>
+            <rect x="38" y="224" width="78" height="76" rx="4" fill="none" stroke="#2b211c" stroke-opacity=".55" stroke-width="3"/>
+            <rect x="50" y="200" width="54" height="10" rx="2" fill="#e0a526" stroke="#2b211c" stroke-width="2.5"/>
+            <circle cx="114" cy="214" r="6" fill="#e0a526" stroke="#2b211c" stroke-width="2.5"/>
+          </g>
+          <!-- lamp beside the door -->
+          <g transform="translate(-30 0)">
+            <path d="M160 112h8v10h-8z" fill="#2b211c"/>
+            <path d="M154 122h20l-3 26h-14z" fill="#f2cf74" stroke="#2b211c" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M152 120h24" stroke="#2b211c" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- windows either side -->
+          <rect x="18" y="56" width="92" height="104" rx="6" fill="#fbf7f0" stroke="#2b211c" stroke-width="4"/>
+          <rect x="28" y="66" width="72" height="84" rx="3" fill="#a9c0d6" stroke="#2b211c" stroke-width="3"/>
+          <path d="M64 66v84M28 108h72" stroke="#2b211c" stroke-width="3"/>
+          <path d="M36 78l16-5" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round"/>
+          <rect x="300" y="56" width="86" height="104" rx="6" fill="#fbf7f0" stroke="#2b211c" stroke-width="4"/>
+          <rect x="310" y="66" width="66" height="84" rx="3" fill="#a9c0d6" stroke="#2b211c" stroke-width="3"/>
+          <path d="M343 66v84M310 108h66" stroke="#2b211c" stroke-width="3"/>
+          <path d="M318 78l16-5" stroke="#fbf7f0" stroke-width="4" stroke-linecap="round"/>
+          <path d="M306 160c3-14 11-15 14-4 3-14 12-14 14-2 3-12 12-12 14 0 3-12 12-12 14 0 3-10 12-10 14 6" fill="#a9b8a0" stroke="#2b211c" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="296" y="160" width="94" height="20" rx="4" fill="#df6b42" stroke="#2b211c" stroke-width="3.5"/>
+          <!-- stone step -->
+          <path d="M-6 296h412v16H-6z" fill="#e9dfd2" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div aria-hidden="true" class="hs-mat"><div class="hs-mat__top"><span>hello, neighbor</span></div></div>
+      <div aria-hidden="true" class="hs-box">
+        <svg viewBox="0 0 240 200" focusable="false">
+          <ellipse cx="120" cy="193" rx="106" ry="7" fill="rgba(43,33,28,.18)"/>
+          <path d="M24 56h192v8H24z" fill="#8a5a2b"/>
+          <rect x="18" y="62" width="204" height="126" rx="6" fill="#d9a566" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M112 62h16v40h-16z" fill="#e0a526" stroke="#2b211c" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="54" y="116" width="132" height="54" rx="8" fill="#fbf7f0" stroke="#2b211c" stroke-width="3"/>
+          <path d="M74 128c-7 0-11 5-11 11 0 8 11 19 11 19s11-11 11-19c0-6-4-11-11-11z" fill="#df6b42" stroke="#2b211c" stroke-width="2.5"/>
+          <text x="92" y="144" font-size="17" fill="#2b211c">Marlowby</text>
+          <text x="92" y="160" font-size="10" fill="#2b211c">BOX No. 01 &#183; NYC</text>
+          <g class="hs-flap-l"><path d="M18 62V46h102v16z" fill="#e6b87c" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/><path d="M112 46h8v16h-8z" fill="#e0a526" stroke="#2b211c" stroke-width="2.5"/></g>
+          <g class="hs-flap-r"><path d="M222 62V46H120v16z" fill="#e6b87c" stroke="#2b211c" stroke-width="4" stroke-linejoin="round"/><path d="M120 46h8v16h-8z" fill="#e0a526" stroke="#2b211c" stroke-width="2.5"/></g>
+          <path class="hs-cut" d="M120 40v62" stroke="#2b211c" stroke-width="3" stroke-dasharray="62" stroke-dashoffset="62" stroke-linecap="round" opacity="0"/>
+        </svg>
+      </div>
+      <div class="piece p-llama"><button class="marlo-poke" type="button" aria-label="Poke Marlo the llama"><img src="assets/svg/llama.svg" alt="" width="292" height="322" loading="eager"></button><span class="bubble bubble--right" aria-hidden="true">brb, exploring</span><span class="visually-hidden" id="marlo-said" aria-live="polite"></span></div>
+      <div class="marlo-code" id="marlo-code" role="group" aria-labelledby="marlo-code-title" hidden>
+        <button class="marlo-code__x" type="button" aria-label="Close the promo code">&times;</button>
+        <p class="marlo-code__eyebrow">Marlo has left the chat</p>
+        <p class="marlo-code__title" id="marlo-code-title">Here&rsquo;s 15% off your first box. Please stop poking him.</p>
+        <div class="marlo-code__row"><code class="marlo-code__code">LLAMADRAMA</code><button class="btn btn--small marlo-code__copy" type="button">Copy code</button></div>
+        <a class="btn btn--primary btn--small marlo-code__go" href="subscribe.html?promo=LLAMADRAMA">Use it at checkout</a>
+      </div>
+    </div>
+    <div class="hs-float">
+      <span class="hs-float__label" aria-hidden="true"><span class="hs-float__arrow">&darr;</span> Scroll to open the box</span>
+      <span class="hs-float__bar" aria-hidden="true"><i></i></span>
+      <a class="hs-float__skip" href="#how" aria-label="Skip the box animation">Skip</a>
+      <button class="motion-toggle hs-float__motion" type="button" aria-pressed="false"><span class="motion-toggle__track" aria-hidden="true"></span>Pause animations</button>
     </div>
   </div>
 </section>
@@ -213,10 +296,14 @@
         <h2>Information</h2>
         <ul>
           <li><a href="legal.html">Privacy, terms and photo credits</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </nav>
     </div>
-    <p class="site-footer__small">&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+    <div class="site-footer__small">
+      <p>&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+      <button class="motion-toggle motion-toggle--dark" type="button" aria-pressed="false"><span class="motion-toggle__track" aria-hidden="true"></span>Pause animations</button>
+    </div>
   </div>
 </footer>
 <script src="js/data.js" defer></script>
@@ -224,6 +311,9 @@
 <script src="js/render.js" defer></script>
 <script src="js/nav.js" defer></script>
 <script src="js/peek.js" defer></script>
+<script src="js/hero-scroll.js" defer></script>
+<script src="js/marlo.js" defer></script>
 
+<script src="js/motion.js" defer></script>
 </body>
 </html>

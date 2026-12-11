@@ -20,6 +20,13 @@ Push the project root to a repository and enable Pages for that branch. All path
 - `assets/`: self-hosted fonts, optimized photos (WebP with JPEG fallback) and the source log in `assets/SOURCES.md`.
 - `tools/check-site.mjs`: optional checker for links, anchors, metadata and data integrity. Run `node tools/check-site.mjs`.
 
+## Accessibility
+The site targets WCAG 2.2 Level AA; the public statement is `accessibility.html`. Things to keep when editing:
+- Every page's `<head>` has a one-line script that reads the "Pause animations" choice (`localStorage` key `marlowby-motion`) before anything draws. Keep it on new pages, along with `js/motion.js` and the footer switch.
+- New animations must stop under both `@media (prefers-reduced-motion: reduce)` and `html.motion-off` (the global rules in `css/base.css` already cover CSS animations and transitions).
+- Decorative art gets `aria-hidden="true"`; if it shows real information (like the makers on the hero shipping tag), that information must also be in the page text.
+- Re-check text contrast (4.5:1, or 3:1 for large text) when changing colors in `css/tokens.css`.
+
 ## Demo notes
 
-The checkout is a demo. It takes no payment, sends nothing anywhere and keeps a name and email only in the browser tab's session storage.
+The checkout is a demo. It takes no payment, sends nothing anywhere and keeps a name and email only in the browser tab's session storage. Promo codes live in `PROMOS` in `js/data.js`; `LLAMADRAMA` (15% off) is the one Marlo gives out on the homepage.

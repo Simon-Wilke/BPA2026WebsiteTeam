@@ -618,6 +618,11 @@
 }
 
 .site-footer__small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
   margin: var(--space-6) 0 0;
   padding-top: var(--space-4);
   font-size: 0.92rem;
@@ -630,3 +635,56 @@
   .site-footer__grid { grid-template-columns: 1fr 1fr; }
   .site-footer__about { grid-column: 1 / -1; }
 }
+
+/* ---------- Pause animations switch ---------- */
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 36px;
+  padding: 0.3rem 0.9rem 0.3rem 0.45rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.motion-toggle:hover { background: #fff; }
+.motion-toggle__track {
+  position: relative;
+  flex: none;
+  width: 2.3em;
+  height: 1.3em;
+  background: var(--cream);
+  border: 2px solid currentColor;
+  border-radius: 99px;
+  transition: background 0.2s ease;
+}
+.motion-toggle__track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.15em;
+  width: 0.75em;
+  height: 0.75em;
+  background: currentColor;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+}
+.motion-toggle[aria-pressed="true"] .motion-toggle__track { background: var(--mustard); }
+.motion-toggle[aria-pressed="true"] .motion-toggle__track::after { transform: translate(1em, -50%); }
+.motion-toggle[aria-disabled="true"] { cursor: default; }
+.motion-toggle--dark {
+  color: var(--cream);
+  background: transparent;
+  border-color: rgba(245, 239, 230, 0.6);
+}
+.motion-toggle--dark:hover { background: rgba(245, 239, 230, 0.1); }
+.motion-toggle--dark .motion-toggle__track { background: transparent; }
+.motion-toggle--dark[aria-pressed="true"] .motion-toggle__track { background: var(--mustard); border-color: var(--mustard); }
+.motion-toggle--dark[aria-pressed="true"] .motion-toggle__track::after { background: var(--ink); }
+.site-footer__small p { margin: 0; }

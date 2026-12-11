@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility Statement | Marlowby</title>
+<meta name="description" content="How Marlowby meets WCAG 2.2 Level AA: keyboard access, contrast, motion controls, screen reader support, how we test and how to report a problem.">
+<meta name="theme-color" content="#f5efe6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marlowby">
+<meta property="og:title" content="Accessibility Statement | Marlowby">
+<meta property="og:description" content="How Marlowby meets WCAG 2.2 Level AA: keyboard access, contrast, motion controls, screen reader support, how we test and how to report a problem.">
+<meta property="og:image" content="assets/img/og-marlowby.jpg">
+<meta property="og:image:alt" content="Marlowby sticker collage of city photos and a postcard">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+
+<link rel="stylesheet" href="css/pages.css">
+<script>(function(d){var m="";try{m=localStorage.getItem("marlowby-motion")}catch(e){}d.className="js"+(m==="off"?" motion-off":"")})(document.documentElement);</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="index.html"><img src="assets/svg/logo.svg" alt="Marlowby" width="304" height="64"></a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Home</a></li>
+        <li><a class="site-nav__link" href="how-it-works.html">How It Works</a></li>
+        <li><a class="site-nav__link" href="box.html">The Box</a></li>
+        <li><a class="site-nav__link" href="cities.html">Cities</a></li>
+        <li><a class="site-nav__link" href="our-story.html">Our Story</a></li>
+        <li class="site-nav__cta"><a class="btn btn--primary btn--small" href="subscribe.html">Subscribe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="peek peek--head" aria-hidden="true"><span class="bubble">i tested every button. twice.</span><img src="assets/svg/llama-head.svg" alt="" width="114" height="136"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><span aria-current="page">Accessibility</span></li></ol></nav>
+    <h1>Accessibility</h1>
+    <p class="lede">A box from somewhere new should be easy for everyone to open. Here is what we built in, how we check it, and how to tell us when something gets in your way.</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container prose">
+    <h2 id="standard">Our standard</h2>
+    <p>Marlowby aims to meet the <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2</a> at Level AA. In the United States, WCAG Level AA is the benchmark the Department of Justice uses for websites under the Americans with Disabilities Act (ADA). Its 2024 rule for public websites names WCAG 2.1 AA, and WCAG 2.2 AA includes all of 2.1 AA plus newer checks for focus, target size and forms.</p>
+
+    <h2 id="built-in">What&rsquo;s built in</h2>
+    <ul class="a11y-list">
+      <li><strong>Keyboard first.</strong> Every link, button, form field and Marlo himself can be reached with Tab and used with Enter or Space. A &ldquo;Skip to main content&rdquo; link comes first on every page, and focus always shows as a thick outline.</li>
+      <li><strong>Readable color.</strong> Text meets at least 4.5:1 contrast with its background (3:1 for large headings), and form errors are written out in words, not shown by color alone.</li>
+      <li><strong>Any screen, any size.</strong> Pages reflow down to 320 pixels wide without sideways scrolling (the photo credits table scrolls inside its own box), and still work with text enlarged to 200% or with wider letter and line spacing.</li>
+      <li><strong>Motion you control.</strong> If your device is set to reduce motion, the site respects it. You can also use the <strong>Pause animations</strong> switch at the bottom of every page (and on the homepage hero). It stops the drifting collage and replaces the scroll-to-open animation with a still picture. Your choice is remembered on this device.</li>
+      <li><strong>Clear structure.</strong> Each page has one main heading, headings in order, labeled navigation areas and a page title that says where you are.</li>
+      <li><strong>Images described.</strong> Photos have text alternatives. Purely decorative art, like the stickers in the homepage collage, is hidden from screen readers, and anything it shows is also written on the page (the makers on the shipping tag are listed under &ldquo;Meet the makers&rdquo;).</li>
+      <li><strong>Forms that explain themselves.</strong> Every field has a visible label. Errors appear next to the field and in a summary you can jump from, and your entries stay put when you go back a step.</li>
+      <li><strong>Updates announced.</strong> Screen readers hear the number of city search results, each checkout step, promo code results and what Marlo says when you poke him.</li>
+      <li><strong>No time limits.</strong> Nothing on the site expires or hurries you, and nothing flashes.</li>
+    </ul>
+
+    <h2 id="testing">How we check</h2>
+    <p>We last reviewed every page in December 2026 with:</p>
+    <ul>
+      <li>an automated <a href="https://github.com/dequelabs/axe-core" rel="noopener">axe-core</a> scan against WCAG 2.2 A and AA rules, at desktop and phone sizes,</li>
+      <li>a contrast measurement of every piece of visible text,</li>
+      <li>a keyboard-only walkthrough of navigation, the homepage hero, search and checkout,</li>
+      <li>checks at 320 pixels wide, at 200% text size and with WCAG text-spacing settings, and</li>
+      <li>checks with reduced motion and with animations paused.</li>
+    </ul>
+
+    <h2 id="limits">Known limitations</h2>
+    <ul>
+      <li>The homepage scroll animation is a visual extra. With animations paused, on small screens or with reduced motion, the same content appears as a still collage.</li>
+      <li>Product photos come from Wikimedia Commons. We write our own text alternatives for them rather than relying on the original captions.</li>
+      <li>We have not yet tested every screen reader and browser pairing. If something doesn&rsquo;t work with the one you use, please tell us.</li>
+    </ul>
+
+    <h2 id="feedback">Tell us what&rsquo;s not working</h2>
+    <p>If anything on Marlowby is hard to use, email <a href="mailto:access@marlowby.example">access@marlowby.example</a> with the page and what happened. We aim to reply within two business days and to fix confirmed problems in the next update. Marlowby is a student project, so this address is a placeholder for the real inbox a live service would have.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="peek peek--footer" aria-hidden="true"><span class="bubble">leaving already?</span><img src="assets/svg/llama-head.svg" alt="" width="114" height="136"></div>
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="wordmark" href="index.html"><img src="assets/svg/logo-light.svg" alt="Marlowby" width="304" height="64"></a>
+        <p>Explore your city, one box at a time. A monthly box of local products, small-business stories and a pocket guide from a different U.S. city.</p>
+      </div>
+      <nav aria-label="Explore">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="box.html">The Box</a></li>
+          <li><a href="cities.html">Cities</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="subscribe.html">Subscribe</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Information">
+        <h2>Information</h2>
+        <ul>
+          <li><a href="legal.html">Privacy, terms and photo credits</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__small">
+      <p>&copy; Marlowby. Photo and font credits are listed on the privacy and credits page.</p>
+      <button class="motion-toggle motion-toggle--dark" type="button" aria-pressed="false"><span class="motion-toggle__track" aria-hidden="true"></span>Pause animations</button>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js" defer></script>
+<script src="js/art.js" defer></script>
+<script src="js/render.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/peek.js" defer></script>
+
+<script src="js/motion.js" defer></script>
+</body>
+</html>
