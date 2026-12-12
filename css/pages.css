@@ -799,6 +799,7 @@
 .scene-wrap { position: relative; }
 
 .scene-group {
+  z-index: 2;
   position: absolute;
   right: -10px;
   bottom: -30px;
@@ -898,10 +899,10 @@
   background: var(--line);
 }
 
+
 @media (max-width: 560px) {
   .express__row { grid-template-columns: 1fr; }
 }
-
 /* Accessibility statement: feature list in the site's sticker style */
 .a11y-list { padding: 0; list-style: none; }
 .a11y-list li {
@@ -1128,3 +1129,74 @@
   .brand-rules { grid-template-columns: 1fr; }
 }
 .prose .eyebrow + h2 { margin-top: 0; }
+
+/* Cut-out photos of the printed box. Each image carries its own shadow, drawn to match that angle. */
+.box-shot-wrap { display: grid; place-items: center; padding: var(--space-3); }
+.box-shot-wrap--small { max-width: 420px; margin: 0 0 var(--space-5); padding: 0; }
+.box-shot { display: block; width: 100%; }
+.box-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.box-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6) var(--space-5);
+  align-items: end;
+}
+.box-gallery figure { margin: 0; text-align: center; }
+.box-gallery figcaption { margin-top: var(--space-4); font-weight: 600; }
+@media (max-width: 560px) { .box-gallery { grid-template-columns: 1fr; } }
+
+/* Swipeable carousel (subscribe page). Swiping is native scroll-snap. */
+.carousel { min-width: 0; }
+.carousel__track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: var(--radius-l);
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.carousel__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-5) var(--space-4);
+}
+.carousel .box-shot { display: grid; width: fit-content; max-width: 100%; }
+.carousel .box-shot img { width: auto; max-width: 100%; max-height: 17rem; margin: 0 auto; user-select: none; -webkit-user-drag: none; }
+.carousel__controls { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-3); }
+.carousel__btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--sticker-edge);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.carousel__btn:disabled { opacity: 0.35; cursor: default; }
+.carousel__btn:focus-visible, .carousel__dot:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.carousel__dots { display: flex; gap: var(--space-2); }
+.carousel__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.carousel__dot[aria-current="true"] { background: var(--ink); }
